@@ -280,6 +280,10 @@
       transition: background 120ms ease, color 120ms ease;
     }
 
+    .segmented label:last-of-type:nth-of-type(odd) {
+      grid-column: 1 / -1;
+    }
+
     .segmented input:checked + label {
       color: var(--accent-ink);
       background: var(--accent);
@@ -394,7 +398,7 @@
 
     .swatches {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
       gap: 4px;
       padding: 4px;
       border: 1px solid var(--line);
@@ -418,6 +422,7 @@
       color: var(--muted);
       font-size: 12px;
       font-weight: 700;
+      white-space: nowrap;
       cursor: pointer;
       transition: background 120ms ease, color 120ms ease;
     }
@@ -633,6 +638,12 @@
               <label for="logoTypeMonogram">NLA Only</label>
               <input id="logoTypeCompact" name="logoType" type="radio" value="compact">
               <label for="logoTypeCompact">Compact</label>
+              <input id="logoTypeSeal" name="logoType" type="radio" value="seal">
+              <label for="logoTypeSeal">工房印</label>
+              <input id="logoTypeSealRing" name="logoType" type="radio" value="sealRing">
+              <label for="logoTypeSealRing">工房印・輪付き</label>
+              <input id="logoTypeHiddenCrest" name="logoType" type="radio" value="hiddenCrest">
+              <label for="logoTypeHiddenCrest">隠し紋</label>
             </div>
           </div>
 
@@ -700,6 +711,9 @@
       readable: "assets/nla-logo-readable.svg",
       monogram: "assets/nla-logo-monogram.svg",
       compact: "assets/nla-logo-compact.svg",
+      seal: "marks/nla-atelier-seal.svg",
+      sealRing: "marks/nla-atelier-seal-ring.svg",
+      hiddenCrest: "marks/nla-hidden-crest.svg",
     };
     const LOGO_RENDER_SCALE = 4;
     const DESKTOP_DEFAULT_SIZE = 10;
